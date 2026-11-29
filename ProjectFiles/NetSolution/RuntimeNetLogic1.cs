@@ -72,7 +72,7 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                             textbox2.FontSize = 40;
                             textbox2.Text = request;
                             Log.Info("request received: " + request);
-                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox5.Text}}}";
+                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text}}}";
                             sw.WriteLine(textbox3.Text);
                             sw.Flush();
                         }
