@@ -22,14 +22,25 @@ using FTOptix.RAEtherNetIP;
 #endregion
 public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
 { 
+
     [ExportMethod]
-    public void SocketServer_listen(NodeId textboxNodeId,NodeId textboxNodeId2,NodeId textboxNodeId3,NodeId textboxNodeId4)
+    public void SocketServer_listen(
+        NodeId textboxNodeId,
+        NodeId textboxNodeId2,
+        NodeId textboxNodeId3,
+        NodeId textboxNodeId4,
+        NodeId textboxNodeId5,
+        NodeId textboxNodeId6
+        )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
         var textbox2 = InformationModel.Get<TextBox>(textboxNodeId2);
         var textbox3 = InformationModel.Get<TextBox>(textboxNodeId3);
-         var textbox4 = InformationModel.Get<TextBox>(textboxNodeId4);
-        textbox3.FontSize =40;
+        var textbox4 = InformationModel.Get<TextBox>(textboxNodeId4);
+        var textbox5 = InformationModel.Get<TextBox>(textboxNodeId5);
+        var textbox6 = InformationModel.Get<TextBox>(textboxNodeId6);
+
+        
         textbox.Text = "A button has been pressed";
         Log.Info("A button has been pressed");
         TcpListener listener = new TcpListener(System.Net.IPAddress.Any, 2000);
@@ -61,7 +72,7 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                             textbox2.FontSize = 40;
                             textbox2.Text = request;
                             Log.Info("request received: " + request);
-                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text}}}";
+                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox5.Text}}}";
                             sw.WriteLine(textbox3.Text);
                             sw.Flush();
                         }
