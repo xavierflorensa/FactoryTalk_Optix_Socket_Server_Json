@@ -1,0 +1,17 @@
+Name: TagImporter
+Type: MicroControllerTagImporter
+OwnerId: ns=2;g=4ed43e1d1c606ebd604d310c7cb20704
+Children:
+- Name: IgnoredPLCItems
+  Type: BaseDataVariableType
+  DataType: BaseDataType
+  ValueRank: OneDimension
+  ArrayDimensions: [0]
+- Name: IgnoredHMIItems
+  Type: BaseDataVariableType
+  DataType: NodeId
+  ValueRank: OneDimension
+  ArrayDimensions: [0]
+- Name: Mode
+  Type: BaseDataVariableType
+  DataType: ns=9;FetchModes

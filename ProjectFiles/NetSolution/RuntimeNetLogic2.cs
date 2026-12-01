@@ -12,6 +12,7 @@ using FTOptix.Retentivity;
 using FTOptix.CoreBase;
 using FTOptix.CommunicationDriver;
 using FTOptix.Core;
+using FTOptix.MicroController;
 #endregion
 
 public class RuntimeNetLogic2 : BaseNetLogic

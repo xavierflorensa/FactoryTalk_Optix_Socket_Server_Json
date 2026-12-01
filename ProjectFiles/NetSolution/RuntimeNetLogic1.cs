@@ -30,7 +30,10 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId3,
         NodeId textboxNodeId4,
         NodeId textboxNodeId5,
-        NodeId textboxNodeId6
+        NodeId textboxNodeId6,
+        NodeId textboxNodeId7,
+        NodeId textboxNodeId8,
+        NodeId textboxNodeId9
         )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
@@ -39,6 +42,10 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox4 = InformationModel.Get<TextBox>(textboxNodeId4);
         var textbox5 = InformationModel.Get<TextBox>(textboxNodeId5);
         var textbox6 = InformationModel.Get<TextBox>(textboxNodeId6);
+        var textbox7 = InformationModel.Get<TextBox>(textboxNodeId7);
+        var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
+        var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
+
 
         
         textbox.Text = "A button has been pressed";
@@ -72,7 +79,7 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                             textbox2.FontSize = 40;
                             textbox2.Text = request;
                             Log.Info("request received: " + request);
-                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text}}}";
+                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text},PLCvariable1_1100:{textbox7.Text},PLCvariable2_1100:{textbox8.Text},PLCvariable3_1100:{textbox9.Text}}}";
                             sw.WriteLine(textbox3.Text);
                             sw.Flush();
                         }

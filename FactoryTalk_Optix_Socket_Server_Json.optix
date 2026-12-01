@@ -82,16 +82,24 @@ Project:
    Uri: 'urn:FTOptix:NetLogic'
    Module: FTOptix.NetLogic
    Version: 4.0
+  21:
+   Uri: 'urn:FTOptix:MicroController'
+   Module: FTOptix.MicroController
+   Version: 3.1
+  22:
+   Uri: 'urn:FTOptix:MicroController:Net'
+   Module: FTOptix.MicroController.Net
+   Version: 3.1
  Statistics:
-  TotalNodeCount: 345
-  Objects: 111
+  TotalNodeCount: 601
+  Objects: 147
   ObjectTypes: 1
-  Variables: 232
+  Variables: 452
   VariableTypes: 0
   DataTypes: 0
   Methods: 1
-  References: 16
+  References: 28
   ReferenceTypes: 0
-  Files: 28
+  Files: 38
  Nodes:
  - File: Nodes/FactoryTalk_Optix_Socket_Server_Json.yaml

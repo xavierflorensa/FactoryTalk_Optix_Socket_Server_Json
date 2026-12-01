@@ -32,16 +32,22 @@ Project:
    Uri: 'urn:FTOptix:NetLogic'
    Module: FTOptix.NetLogic
    Version: 4.0
+  9:
+   Uri: 'urn:FTOptix:MicroControllerTagImporter'
+   Module: FTOptix.MicroControllerTagImporter
+   Version: 1.0
  Statistics:
-  TotalNodeCount: 4
-  Objects: 1
+  TotalNodeCount: 12
+  Objects: 3
   ObjectTypes: 0
-  Variables: 3
+  Variables: 9
   VariableTypes: 0
   DataTypes: 0
   Methods: 0
   References: 0
   ReferenceTypes: 0
-  Files: 1
+  Files: 3
  Nodes:
  - File: DesignTimeNodes/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/TagImporter.yaml
+ - File: DesignTimeNodes/CommDrivers/RAMicroControllerDriver1/RAMicroControllerStation1/TagImporter.yaml
+ - File: DesignTimeNodes/CommDrivers/RAMicroControllerDriver2/RAMicroControllerStation1100/TagImporter.yaml

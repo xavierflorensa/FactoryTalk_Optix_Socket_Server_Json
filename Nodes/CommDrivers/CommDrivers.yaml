@@ -2,3 +2,5 @@ Name: CommDrivers
 Type: CommDriversCategoryFolder
 Children:
 - File: RAEtherNet_IPDriver1/RAEtherNet_IPDriver1.yaml
+- File: RAMicroControllerDriver1/RAMicroControllerDriver1.yaml
+- File: RAMicroControllerDriver2/RAMicroControllerDriver2.yaml

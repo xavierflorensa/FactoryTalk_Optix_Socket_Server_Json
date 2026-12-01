@@ -1,0 +1,27 @@
+Name: Tags
+Type: FolderType
+Children:
+- Name: C1_KG
+  Type: MicroControllerTag
+  DataType: Int32
+  Children:
+  - Name: SymbolName
+    Type: BaseDataVariableType
+    DataType: String
+    Value: "C1_KG"
+- Name: C2_KG
+  Type: MicroControllerTag
+  DataType: Int32
+  Children:
+  - Name: SymbolName
+    Type: BaseDataVariableType
+    DataType: String
+    Value: "C2_KG"
+- Name: GRUP_ACTIVACIO_ACTIU_BOX
+  Type: MicroControllerTag
+  DataType: Int32
+  Children:
+  - Name: SymbolName
+    Type: BaseDataVariableType
+    DataType: String
+    Value: "GRUP_ACTIVACIO_ACTIU_BOX"
