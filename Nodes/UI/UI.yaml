@@ -622,7 +622,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver1/RAMicroControllerStation1/Tags/C1_KG"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -799,7 +799,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver1/RAMicroControllerStation1/Tags/C2_KG"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA1"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -869,7 +869,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver1/RAMicroControllerStation1/Tags/GRUP_ACTIVACIO_ACTIU_BOX"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA2"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -1060,7 +1060,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver2/RAMicroControllerStation1100/Tags/C1_KG_1100"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA3"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -1092,7 +1092,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver2/RAMicroControllerStation1100/Tags/C2_KG_1100"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA4"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -1124,7 +1124,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAMicroControllerDriver2/RAMicroControllerStation1100/Tags/GRUP_ACTIVACIO_1100"
+        Value: "/Objects/FactoryTalk_Optix_Socket_Server_Json/CommDrivers/RAEtherNet_IPDriver1/RAEtherNet_IPStation1/Tags/Controller Tags/SORTIDA5"
         Children:
         - Name: Mode
           Type: BaseVariableType
