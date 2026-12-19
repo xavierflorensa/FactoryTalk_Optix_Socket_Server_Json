@@ -48,6 +48,8 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
         var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
         var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
+
+        textbox28.Text="0";
         
         textbox.Text = "A button has been pressed";
         Log.Info("A button has been pressed");
