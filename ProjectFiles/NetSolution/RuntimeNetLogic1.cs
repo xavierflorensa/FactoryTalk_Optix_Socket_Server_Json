@@ -1,5 +1,6 @@
 #region Using directives
 using System;
+using System.Globalization;
 using UAManagedCore;
 using OpcUa = UAManagedCore.OpcUa;
 using FTOptix.HMIProject;
@@ -33,7 +34,8 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId6,
         NodeId textboxNodeId7,
         NodeId textboxNodeId8,
-        NodeId textboxNodeId9
+        NodeId textboxNodeId9,
+        NodeId textboxNodeId28
         )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
@@ -45,8 +47,7 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox7 = InformationModel.Get<TextBox>(textboxNodeId7);
         var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
         var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
-
-
+        var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
         
         textbox.Text = "A button has been pressed";
         Log.Info("A button has been pressed");
@@ -78,10 +79,31 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                             string request = System.Text.Encoding.UTF8.GetString(buffer, 0, recv);
                             textbox2.FontSize = 40;
                             textbox2.Text = request;
+                            string writeVariable = request.Trim();
+                            if (writeVariable.StartsWith("{") && writeVariable.EndsWith("}"))
+                                writeVariable = writeVariable.Substring(1, writeVariable.Length - 2);
+
+                            int separatorIndex = writeVariable.IndexOf(':');
+                            if (separatorIndex > 0 &&
+                                writeVariable.Substring(0, separatorIndex).Trim() == "PLCWriteVariable1" &&
+                                int.TryParse(
+                                    writeVariable.Substring(separatorIndex + 1).Trim(),
+                                    NumberStyles.Integer,
+                                    CultureInfo.InvariantCulture,
+                                    out int writeValue))
+                            {
+                                textbox28.Text = writeValue.ToString(CultureInfo.InvariantCulture);
+                            }
+                            else
+                            {
+                                Log.Info("Could not parse PLCWriteVariable1 as a 32-bit integer: " + request);
+                            }
+
                             Log.Info("request received: " + request);
                             textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text},PLCvariable1_1100:{textbox7.Text},PLCvariable2_1100:{textbox8.Text},PLCvariable3_1100:{textbox9.Text}}}";
                             sw.WriteLine(textbox3.Text);
                             sw.Flush();
+                            
                         }
                         catch (Exception e)
                         {

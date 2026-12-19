@@ -499,7 +499,7 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 410.0
+      Value: 570.0
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -520,6 +520,11 @@ Children:
       DataType: Size
       ModellingRule: Optional
       Value: 20.0
+    - Name: Elide
+      Type: BaseDataVariableType
+      DataType: Boolean
+      ModellingRule: Optional
+      Value: true
   - Name: Label3
     Type: Label
     Children:
@@ -1012,6 +1017,14 @@ Children:
                 Type: DynamicLink
                 DataType: NodePath
                 Value: "../../../../../../TextBox9@NodeId"
+            - Name: textboxNodeId28
+              Type: BaseDataVariableType
+              DataType: NodeId
+              Children:
+              - Name: DynamicLink
+                Type: DynamicLink
+                DataType: NodePath
+                Value: "../../../../../../TextBox28@NodeId"
       - Name: EventArguments
         Type: VariableValueChangedEvent
         Children:
