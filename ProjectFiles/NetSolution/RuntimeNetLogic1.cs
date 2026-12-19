@@ -21,6 +21,7 @@ using FTOptix.MicroController;
 using FTOptix.WebUI;
 using FTOptix.RAEtherNetIP;
 #endregion
+
 public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
 { 
 
@@ -35,6 +36,24 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId7,
         NodeId textboxNodeId8,
         NodeId textboxNodeId9,
+        NodeId textboxNodeId10,
+        NodeId textboxNodeId11,
+        NodeId textboxNodeId12,
+        NodeId textboxNodeId13,
+        NodeId textboxNodeId14,
+        NodeId textboxNodeId15,
+        NodeId textboxNodeId16,
+        NodeId textboxNodeId17,
+        NodeId textboxNodeId18,
+        NodeId textboxNodeId19,
+        NodeId textboxNodeId20,
+        NodeId textboxNodeId21,
+        NodeId textboxNodeId22,
+        NodeId textboxNodeId23,
+        NodeId textboxNodeId24,
+        NodeId textboxNodeId25,
+        NodeId textboxNodeId26,
+        NodeId textboxNodeId27,
         NodeId textboxNodeId28
         )
     {
@@ -47,6 +66,25 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox7 = InformationModel.Get<TextBox>(textboxNodeId7);
         var textbox8 = InformationModel.Get<TextBox>(textboxNodeId8);
         var textbox9 = InformationModel.Get<TextBox>(textboxNodeId9);
+        var textbox10 = InformationModel.Get<TextBox>(textboxNodeId10);
+        var textbox11 = InformationModel.Get<TextBox>(textboxNodeId11);
+        var textbox12 = InformationModel.Get<TextBox>(textboxNodeId12);
+        var textbox13 = InformationModel.Get<TextBox>(textboxNodeId13);
+        var textbox14 = InformationModel.Get<TextBox>(textboxNodeId14);
+        var textbox15 = InformationModel.Get<TextBox>(textboxNodeId15);
+        var textbox16 = InformationModel.Get<TextBox>(textboxNodeId16);
+        var textbox17 = InformationModel.Get<TextBox>(textboxNodeId17);
+        var textbox18 = InformationModel.Get<TextBox>(textboxNodeId18);
+        var textbox19 = InformationModel.Get<TextBox>(textboxNodeId19);
+        var textbox20 = InformationModel.Get<TextBox>(textboxNodeId20);
+        var textbox21 = InformationModel.Get<TextBox>(textboxNodeId21);
+        var textbox22 = InformationModel.Get<TextBox>(textboxNodeId22);
+        var textbox23 = InformationModel.Get<TextBox>(textboxNodeId23);
+        var textbox24 = InformationModel.Get<TextBox>(textboxNodeId24);
+        var textbox25 = InformationModel.Get<TextBox>(textboxNodeId25);
+        var textbox26 = InformationModel.Get<TextBox>(textboxNodeId26);
+        var textbox27 = InformationModel.Get<TextBox>(textboxNodeId27);
+
         var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
 
         textbox28.Text="0";
@@ -102,7 +140,7 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                             }
 
                             Log.Info("request received: " + request);
-                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text},PLCvariable1_1100:{textbox7.Text},PLCvariable2_1100:{textbox8.Text},PLCvariable3_1100:{textbox9.Text}}}";
+                            textbox3.Text = $"{{PLCvariable1:{textbox4.Text},PLCvariable2:{textbox5.Text},PLCvariable3:{textbox6.Text},PLCvariable1_1100:{textbox7.Text},PLCvariable2_1100:{textbox8.Text},PLCvariable3_1100:{textbox9.Text},PLCvariable7:{textbox10.Text},PLCvariable8:{textbox11.Text},PLCvariable9:{textbox12.Text},PLCvariable10:{textbox13.Text},PLCvariable11:{textbox14.Text},PLCvariable12:{textbox15.Text},PLCvariable13:{textbox16.Text},PLCvariable14:{textbox17.Text},PLCvariable15:{textbox18.Text},PLCvariable16:{textbox19.Text},PLCvariable17:{textbox20.Text},PLCvariable18:{textbox21.Text},PLCvariable19:{textbox22.Text},PLCvariable20:{textbox23.Text},PLCvariable21:{textbox24.Text},PLCvariable22:{textbox25.Text},PLCvariable23:{textbox26.Text},PLCvariable24:{textbox27.Text}}}";
                             sw.WriteLine(textbox3.Text);
                             sw.Flush();
                             

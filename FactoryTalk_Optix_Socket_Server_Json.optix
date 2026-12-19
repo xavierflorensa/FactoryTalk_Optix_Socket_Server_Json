@@ -91,10 +91,10 @@ Project:
    Module: FTOptix.MicroController.Net
    Version: 3.1
  Statistics:
-  TotalNodeCount: 606
+  TotalNodeCount: 679
   Objects: 147
   ObjectTypes: 1
-  Variables: 457
+  Variables: 530
   VariableTypes: 0
   DataTypes: 0
   Methods: 1
