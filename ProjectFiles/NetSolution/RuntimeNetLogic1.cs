@@ -54,7 +54,18 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         NodeId textboxNodeId25,
         NodeId textboxNodeId26,
         NodeId textboxNodeId27,
-        NodeId textboxNodeId28
+        NodeId textboxNodeId28,
+        NodeId textboxNodeId29,
+        NodeId textboxNodeId30,
+        NodeId textboxNodeId31,
+        NodeId textboxNodeId32,
+        NodeId textboxNodeId33,
+        NodeId textboxNodeId34,
+        NodeId textboxNodeId35,
+        NodeId textboxNodeId36,
+        NodeId textboxNodeId37,
+        NodeId textboxNodeId38,
+        NodeId textboxNodeId39
         )
     {
         var textbox = InformationModel.Get<TextBox>(textboxNodeId);
@@ -86,8 +97,37 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
         var textbox27 = InformationModel.Get<TextBox>(textboxNodeId27);
 
         var textbox28 = InformationModel.Get<TextBox>(textboxNodeId28);
+        var textbox29 = InformationModel.Get<TextBox>(textboxNodeId29);
+        var textbox30 = InformationModel.Get<TextBox>(textboxNodeId30);
+        var textbox31 = InformationModel.Get<TextBox>(textboxNodeId31);
+        var textbox32 = InformationModel.Get<TextBox>(textboxNodeId32);
+        var textbox33 = InformationModel.Get<TextBox>(textboxNodeId33);
+        var textbox34 = InformationModel.Get<TextBox>(textboxNodeId34);
+        var textbox35 = InformationModel.Get<TextBox>(textboxNodeId35);
+        var textbox36 = InformationModel.Get<TextBox>(textboxNodeId36);
+        var textbox37 = InformationModel.Get<TextBox>(textboxNodeId37);
+        var textbox38 = InformationModel.Get<TextBox>(textboxNodeId38);
+        var textbox39 = InformationModel.Get<TextBox>(textboxNodeId39);
+
+        var writeTextBoxes = new[]
+        {
+            textbox28, textbox29, textbox30, textbox31, textbox32, textbox33,
+            textbox34, textbox35, textbox36, textbox37, textbox38, textbox39
+        };
 
         textbox28.Text="0";
+        textbox29.Text="0";
+        textbox30.Text="0";
+        textbox31.Text="0";
+        textbox32.Text="0";
+        textbox33.Text="0";
+        textbox34.Text="0";
+        textbox35.Text="0";
+        textbox36.Text="0";
+        textbox37.Text="0";
+        textbox38.Text="0";
+        textbox39.Text="0";
+        
         
         textbox.Text = "A button has been pressed";
         Log.Info("A button has been pressed");
@@ -117,26 +157,49 @@ public class RuntimeNetLogic1 : FTOptix.NetLogic.BaseNetLogic
                                 break;
 
                             string request = System.Text.Encoding.UTF8.GetString(buffer, 0, recv);
-                            textbox2.FontSize = 40;
+                            //textbox2.FontSize = 40;
                             textbox2.Text = request;
-                            string writeVariable = request.Trim();
-                            if (writeVariable.StartsWith("{") && writeVariable.EndsWith("}"))
-                                writeVariable = writeVariable.Substring(1, writeVariable.Length - 2);
+                            string writeVariables = request.Trim();
+                            if (writeVariables.StartsWith("{") && writeVariables.EndsWith("}"))
+                                writeVariables = writeVariables.Substring(1, writeVariables.Length - 2);
 
-                            int separatorIndex = writeVariable.IndexOf(':');
-                            if (separatorIndex > 0 &&
-                                writeVariable.Substring(0, separatorIndex).Trim() == "PLCWriteVariable1" &&
-                                int.TryParse(
+                            foreach (string writeVariable in writeVariables.Split(','))
+                            {
+                                int separatorIndex = writeVariable.IndexOf(':');
+                                if (separatorIndex <= 0 ||
+                                    writeVariable.IndexOf(':', separatorIndex + 1) >= 0)
+                                {
+                                    Log.Info("Could not parse PLC write variable pair: " + writeVariable);
+                                    continue;
+                                }
+
+                                string label = writeVariable.Substring(0, separatorIndex).Trim();
+                                const string labelPrefix = "PLCWriteVariable";
+                                if (!label.StartsWith(labelPrefix, StringComparison.Ordinal) ||
+                                    !int.TryParse(
+                                        label.Substring(labelPrefix.Length),
+                                        NumberStyles.None,
+                                        CultureInfo.InvariantCulture,
+                                        out int variableIndex) ||
+                                    variableIndex < 1 ||
+                                    variableIndex > writeTextBoxes.Length)
+                                {
+                                    Log.Info("Unknown PLC write variable: " + label);
+                                    continue;
+                                }
+
+                                if (!int.TryParse(
                                     writeVariable.Substring(separatorIndex + 1).Trim(),
                                     NumberStyles.Integer,
                                     CultureInfo.InvariantCulture,
                                     out int writeValue))
-                            {
-                                textbox28.Text = writeValue.ToString(CultureInfo.InvariantCulture);
-                            }
-                            else
-                            {
-                                Log.Info("Could not parse PLCWriteVariable1 as a 32-bit integer: " + request);
+                                {
+                                    Log.Info("Could not parse " + label + " as a 32-bit integer: " + writeVariable);
+                                    continue;
+                                }
+
+                                writeTextBoxes[variableIndex - 1].Text =
+                                    writeValue.ToString(CultureInfo.InvariantCulture);
                             }
 
                             Log.Info("request received: " + request);
